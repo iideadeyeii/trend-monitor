@@ -1,0 +1,137 @@
+# Trend Monitor Configuration Template
+# Copy this file to config.yaml and fill in your settings
+
+# Reddit API Configuration
+reddit:
+  client_id: "your_reddit_client_id_here"
+  client_secret: "your_reddit_client_secret_here"
+  user_agent: "TrendMonitor/1.0 by u/yourusername"
+
+  # Subreddits to monitor
+  subreddits:
+    - "technology"
+    - "programming"
+    - "MachineLearning"
+    - "artificial"
+    - "hardware"
+    - "homelab"
+
+  # Filtering options
+  time_filter: "day"  # hour, day, week, month, year, all
+  limit: 10           # Posts per subreddit
+  min_score: 100      # Minimum upvote threshold
+
+# Hacker News Configuration
+hackernews:
+  story_types:
+    - "top"
+    - "best"
+  limit: 20
+  min_score: 50
+
+# RSS Feed Configuration
+rss_feeds:
+  urls:
+    # Technology News
+    - "https://feeds.arstechnica.com/arstechnica/technology-lab"
+    - "https://www.theverge.com/rss/index.xml"
+    - "https://techcrunch.com/feed/"
+    - "https://www.wired.com/feed/rss"
+
+    # AI/ML Specific
+    - "https://www.technologyreview.com/feed/"
+    - "http://export.arxiv.org/rss/cs.AI"
+    - "http://export.arxiv.org/rss/cs.LG"
+
+  hours_back: 24
+  limit_per_feed: 5
+
+# Keyword Filtering
+keywords:
+  # Mandatory keywords (must be present) - prefix with +
+  mandatory:
+    - "+AI"
+    - "+machine learning"
+
+  # Exclusion keywords (must NOT be present) - prefix with !
+  excluded:
+    - "!cryptocurrency"
+    - "!crypto"
+    - "!NFT"
+
+  # Optional keywords (increase relevance score)
+  optional:
+    - "GPU"
+    - "neural network"
+    - "LLM"
+    - "transformer"
+    - "AutoGen"
+    - "agent"
+    - "PyTorch"
+    - "CUDA"
+
+# LM-Studio Configuration (for AI analysis)
+lmstudio:
+  base_url: "http://localhost:1234/v1"
+  model: "gemma-3-27b"
+  temperature: 0.3
+  max_tokens: 4000
+
+# Notification Channels
+notifications:
+  # Home Assistant integration
+  home_assistant:
+    enabled: true
+    url: "http://192.168.1.34:8123"
+    token: "your_ha_token_here"
+    notify_service: "notify.mobile_app"
+
+  # Telegram
+  telegram:
+    enabled: false
+    bot_token: "your_telegram_bot_token"
+    chat_id: "your_telegram_chat_id"
+
+  # Email (SMTP)
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    username: "your_email@gmail.com"
+    password: "your_app_password"
+    from_addr: "your_email@gmail.com"
+    to_addrs:
+      - "recipient@example.com"
+
+# Scheduling
+schedule:
+  # Cron-style schedule for automated checks
+  # Examples:
+  #   "0 * * * *"  - Every hour
+  #   "0 8,12,18 * * *" - At 8am, 12pm, 6pm
+  #   "0 9 * * 1-5" - Weekdays at 9am
+  cron: "0 8,12,18 * * *"
+
+  # Or simple interval in minutes
+  interval_minutes: null  # Set to number or null to use cron
+
+# Output Configuration
+output:
+  # Save trends to files
+  save_to_file: true
+  output_dir: "./output"
+  format: "markdown"  # markdown, json, html
+
+  # Keep history
+  max_files: 30  # Keep last 30 trend reports
+
+  # Generate summary reports
+  daily_summary: true
+  weekly_digest: true
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "./logs/trend-monitor.log"
+  max_size_mb: 10
+  backup_count: 5
